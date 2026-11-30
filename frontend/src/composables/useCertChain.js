@@ -17,6 +17,7 @@ const subscribed = new Set();
 export const FACTORY_ADDRESS = config.factoryAddress;
 export const isDeployed = () => ethers.isAddress(config.factoryAddress);
 export const short = (addr) => (addr ? `${addr.slice(0, 6)}…${addr.slice(-4)}` : "");
+export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const same = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
 // ------------------------------------------------------------------ decimais
@@ -214,7 +215,7 @@ async function describeLog(log, parsed) {
     case "AttendanceRegistered":
       return { icon: "mdi-account-check", color: "secondary", title: "Presença registrada", detail: `${short(a.student)} em ${await eventName(log.address)}`, who: a.student };
     case "EventFinished":
-      return { icon: "mdi-flag-checkered", color: "info", title: "Evento encerrado", detail: `${await eventName(log.address)} · ${a.totalAttendees} presentes` };
+      return { icon: "mdi-flag-checkered", color: "info", title: "Evento encerrado", detail: `${await eventName(log.address)} · ${plural(Number(a.totalAttendees), "presente", "presentes")}` };
     case "CertificateIssued":
       return { icon: "mdi-certificate", color: "success", title: "Certificado emitido", detail: `${short(a.student)} · ${await eventName(log.address)} (${formatWorkload(a.workload)})`, who: a.student };
     case "CertificateRevoked":

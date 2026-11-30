@@ -1,6 +1,6 @@
 <script setup>
 import { ref, reactive, watch, onMounted, nextTick } from "vue";
-import { useCertChain, formatDate, formatWorkload, parseWorkload } from "../composables/useCertChain";
+import { useCertChain, formatDate, formatWorkload, parseWorkload, plural } from "../composables/useCertChain";
 import { useWallet } from "../composables/useWallet";
 import EventManager from "./EventManager.vue";
 
@@ -101,7 +101,7 @@ watch(() => [live.version, wallet.account], load);
             <v-chip size="small" variant="tonal" prepend-icon="mdi-clock-outline">{{ formatWorkload(ev.workload) }}</v-chip>
             <v-chip size="small" :color="ev.finished ? 'info' : 'secondary'" variant="tonal">{{ ev.finished ? "Encerrado" : "Aberto" }}</v-chip>
             <v-spacer />
-            <span class="text-caption text-medium-emphasis mr-3">{{ ev.attendees }} presentes · {{ ev.certificates }} certificados</span>
+            <span class="text-caption text-medium-emphasis mr-3">{{ plural(ev.attendees, "presente", "presentes") }} · {{ plural(ev.certificates, "certificado", "certificados") }}</span>
           </div>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
