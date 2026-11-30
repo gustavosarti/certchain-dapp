@@ -1,0 +1,27 @@
+{
+  "name": "certchain-dapp",
+  "version": "1.0.0",
+  "description": "CertChain: DApp de certificados de eventos academicos (INF17402 - Blockchains e Smart Contracts, UFES)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gustavosarti/certchain-dapp.git"
+  },
+  "author": "Gustavo Sarti",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/gustavosarti/certchain-dapp/issues"
+  },
+  "homepage": "https://github.com/gustavosarti/certchain-dapp#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  }
+}
