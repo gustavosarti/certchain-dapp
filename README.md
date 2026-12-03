@@ -7,7 +7,7 @@ Projeto final de **INF17402 - Blockchains e Smart Contracts** (UFES, Profa. Robe
 
 | | |
 |---|---|
-| DApp (http) | _preencher após o deploy na Vercel_ |
+| DApp (http) | https://certchain-dapp.vercel.app |
 | EventFactory (Sepolia) | [`0x8b37BC8F493c34fB6d53C2826f7a27702De14dcC`](https://sepolia.etherscan.io/address/0x8b37BC8F493c34fB6d53C2826f7a27702De14dcC) |
 | Vídeo dos testes | _preencher_ |
 
