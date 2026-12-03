@@ -3,9 +3,9 @@
 DApp de **certificados de eventos acadêmicos** na blockchain (palestras, minicursos, semanas acadêmicas, monitorias).
 Projeto final de **INF17402 - Blockchains e Smart Contracts** (UFES, Profa. Roberta Lima Gomes).
 
-**Aluno:** Gustavo Breda Sarti
+**Alunos:** Gustavo Breda Sarti e Jullie de Castro Quadros
 
-| | |
+| |  |
 |---|---|
 | DApp (http) | https://certchain-dapp.vercel.app |
 | EventFactory (Sepolia) | [`0x8b37BC8F493c34fB6d53C2826f7a27702De14dcC`](https://sepolia.etherscan.io/address/0x8b37BC8F493c34fB6d53C2826f7a27702De14dcC) |
