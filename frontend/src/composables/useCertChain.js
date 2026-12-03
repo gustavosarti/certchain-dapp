@@ -286,11 +286,19 @@ async function loadHistory() {
   const { addActivity } = useNotify();
   const provider = getReadProvider();
   const addrs = await factory(provider).getEvents();
-  const logs = await provider.getLogs({
-    address: [config.factoryAddress, ...addrs],
-    fromBlock: config.deployBlock || 0,
-    toBlock: "latest",
-  });
+  // Os RPCs limitam o intervalo de blocos por consulta (o do MetaMask aceita até 10.000),
+  // então o histórico é buscado em partes.
+  const CHUNK = 9000;
+  const latest = await provider.getBlockNumber();
+  const logs = [];
+  for (let from = config.deployBlock || 0; from <= latest; from += CHUNK) {
+    const part = await provider.getLogs({
+      address: [config.factoryAddress, ...addrs],
+      fromBlock: from,
+      toBlock: Math.min(from + CHUNK - 1, latest),
+    });
+    logs.push(...part);
+  }
   const items = [];
   for (const log of logs) {
     const iface = same(log.address, config.factoryAddress) ? factoryIface : eventIface;
